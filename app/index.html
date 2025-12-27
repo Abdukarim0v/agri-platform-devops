@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Agri-Control Panel</title>
+    <style>
+        :root {
+            --primary: #2ecc71;
+            --dark: #2c3e50;
+            --bg: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .dashboard {
+            width: 90%;
+            max-width: 1100px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #edf2f7;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border-top: 5px solid var(--primary);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .price {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--dark);
+            margin: 15px 0;
+        }
+
+        .log-box {
+            background: #1a1a1a;
+            color: #4ade80;
+            padding: 20px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            height: 160px;
+            overflow-y: auto;
+            margin-top: 30px;
+        }
+
+        .dot {
+            height: 10px;
+            width: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: inline-block;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard">
+        <div class="header">
+            <h1>🚜 Agri-Control Panel</h1>
+            <div style="color: var(--primary); font-weight: bold;"><span class="dot"></span> Tizim Online</div>
+        </div>
+        <div class="grid" id="prices-grid"></div>
+        <h3 style="margin-top: 30px;">🛠 DevOps Live Logs</h3>
+        <div class="log-box" id="logs"></div>
+    </div>
+    <script>
+        async function updateUI() {
+            try {
+                const res = await fetch('prices.json');
+                const data = await res.json();
+                const items = { wheat: 'Bug\'doy', cotton: 'Paxta', rice: 'Guruch', corn: 'Makkajo\'xori' };
+
+                document.getElementById('prices-grid').innerHTML = Object.keys(items).map(key => `
+                    <div class="card">
+                        <h3>${items[key]}</h3>
+                        <div class="price">${data[key]} <span style="font-size:14px">UZS</span></div>
+                        <small style="color: #718096">Holat: Barqaror</small>
+                    </div>
+                `).join('');
+
+                const logEntry = `<div>[${new Date().toLocaleTimeString()}] Ma'lumotlar yangilandi. Status: ${data.status}</div>`;
+                const logs = document.getElementById('logs');
+                logs.innerHTML += logEntry;
+                logs.scrollTop = logs.scrollHeight;
+            } catch (e) { console.error("Sync error"); }
+        }
+        setInterval(updateUI, 5000);
+        updateUI();
+    </script>
+</body>
+
+</html>

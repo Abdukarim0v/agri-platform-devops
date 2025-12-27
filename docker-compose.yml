@@ -1,0 +1,31 @@
+services:
+  frontend:
+    build: .
+    ports:
+      - "8080:80"
+    networks:
+      - agri-network
+
+  notifications:
+    image: node:18-alpine
+    volumes:
+      - ./app:/app
+    working_dir: /app
+    command: node notify.js
+    restart: on-failure
+    networks:
+      - agri-network
+
+  price-tracker:
+    image: node:18-alpine
+    volumes:
+      - ./app:/app
+    working_dir: /app
+    command: node update_prices.js
+    restart: always
+    networks:
+      - agri-network
+
+networks:
+  agri-network:
+    driver: bridge

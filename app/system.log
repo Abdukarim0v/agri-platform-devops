@@ -1,0 +1,69 @@
+const fs = require('fs');
+const path = require('path');
+
+const filePath = path.join(__dirname, 'prices.json');
+const logPath = path.join(__dirname, 'system.log');
+
+// Log yozish funksiyasi
+function logger(msg) {
+    const logEntry = `[${new Date().toISOString()}] ${msg}\n`;
+    fs.appendFileSync(logPath, logEntry);
+    console.log(msg);
+}
+
+logger("--- MONITORING SYSTEM START ---");
+
+try {
+    let data = JSON.parse(fs.readFileSync(filePath));
+    
+    // Test uchun narx (Xatoni ko'rish uchun -500, tuzatish uchun 3500 qiling)
+    let newWheatPrice = 3500; 
+
+    logger(`[CHECK]: Tekshirilayotgan narx: ${newWheatPrice} UZS`);
+
+    if (newWheatPrice <= 0) {
+        throw new Error(`KRITIK XATO: Narx manfiy bo'lishi mumkin emas (${newWheatPrice})`);
+    }
+
+    data.wheat = newWheatPrice;
+    data.updated_at = new Date().toISOString();
+    data.status = "stable";
+
+    fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
+    logger(">>> [SUCCESS]: Narxlar bazada yangilandi.");
+
+} catch (error) {
+    logger(`!!! [ALERT]: ${error.message}`);
+    logger("DEVOPS ACTION: System halted for safety.");
+    process.exit(1);
+}[6:19:13 AM] Ma'lumotlar muvaffaqiyatli yangilandi.
+[6:20:17 AM] Ma'lumotlar muvaffaqiyatli yangilandi.
+[6:21:33 AM] Ma'lumotlar yangilandi. Status: stable
+[6:21:45 AM] Ma'lumotlar yangilandi. Status: stable
+[6:21:55 AM] Ma'lumotlar yangilandi. Status: stable
+[6:22:05 AM] Ma'lumotlar yangilandi. Status: stable
+[6:22:18 AM] Ma'lumotlar yangilandi. Status: stable
+[6:22:28 AM] Ma'lumotlar yangilandi. Status: stable
+[6:22:38 AM] Ma'lumotlar yangilandi. Status: stable
+[6:22:51 AM] Ma'lumotlar yangilandi. Status: stable
+[6:23:01 AM] Ma'lumotlar yangilandi. Status: stable
+[6:23:11 AM] Ma'lumotlar yangilandi. Status: stable
+[6:23:22 AM] Ma'lumotlar yangilandi. Status: stable
+[6:23:32 AM] Ma'lumotlar yangilandi. Status: stable
+[6:23:42 AM] Ma'lumotlar yangilandi. Status: stable
+[6:23:55 AM] Ma'lumotlar yangilandi. Status: stable
+[6:24:05 AM] Ma'lumotlar yangilandi. Status: stable
+[6:24:15 AM] Ma'lumotlar yangilandi. Status: stable
+[6:24:27 AM] Ma'lumotlar yangilandi. Status: stable
+[6:24:37 AM] Ma'lumotlar yangilandi. Status: stable
+[6:24:47 AM] Ma'lumotlar yangilandi. Status: stable
+[6:25:00 AM] Ma'lumotlar yangilandi. Status: stable
+[6:25:10 AM] Ma'lumotlar yangilandi. Status: stable
+[6:25:20 AM] Ma'lumotlar yangilandi. Status: stable
+[6:25:33 AM] Ma'lumotlar yangilandi. Status: stable
+[6:25:43 AM] Ma'lumotlar yangilandi. Status: stable
+[6:25:53 AM] Ma'lumotlar yangilandi. Status: stable
+[6:26:06 AM] Ma'lumotlar yangilandi. Status: stable
+[6:26:16 AM] Ma'lumotlar yangilandi. Status: stable
+[6:26:26 AM] Ma'lumotlar yangilandi. Status: stable
+[6:26:38 AM] Ma'lumotlar yangilandi. Status: stable

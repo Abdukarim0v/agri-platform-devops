@@ -1,0 +1,14 @@
+name: Agri-Platform CI/CD
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Build Docker Image
+        run: docker build -t agri-frontend .
+      - name: Check System Health
+        run: echo "System is ready for deployment"
